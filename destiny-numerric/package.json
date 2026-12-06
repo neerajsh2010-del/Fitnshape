@@ -1,0 +1,9 @@
+{
+  "name": "destiny-numerric",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test tests/engine.test.js && php tests/logic.test.php",
+    "lint:php": "find plugins themes -name '*.php' -print0 | xargs -0 -n1 php -l"
+  }
+}

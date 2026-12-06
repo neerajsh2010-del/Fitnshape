@@ -1,0 +1,316 @@
+{
+ "_note": "Starter interpretations written for traditional-educational use. Edit any entry from WP Admin > Destiny Numerric > Interpretations (JSON overrides). Not predictions.",
+ "numbers": {
+  "1": {
+   "title": "Leadership & Initiative",
+   "traits": "Independent, ambitious and self-directed. Often drawn to leading, starting things and taking responsibility.",
+   "strengths": [
+    "Confidence and drive",
+    "Original thinking",
+    "Willingness to lead"
+   ],
+   "challenges": [
+    "Can come across as dominating",
+    "Impatience with slow processes",
+    "Difficulty accepting advice"
+   ],
+   "direction": "Tends toward roles with autonomy and visibility.",
+   "supportive": [
+    2,
+    3,
+    9
+   ]
+  },
+  "2": {
+   "title": "Cooperation & Sensitivity",
+   "traits": "Receptive, diplomatic and emotionally attuned. Often values harmony and partnership.",
+   "strengths": [
+    "Empathy and tact",
+    "Teamwork",
+    "Intuition"
+   ],
+   "challenges": [
+    "Mood swings or over-sensitivity",
+    "Indecision",
+    "Dependence on others' approval"
+   ],
+   "direction": "Tends toward supportive, creative or advisory work and close partnerships.",
+   "supportive": [
+    1,
+    3,
+    5
+   ]
+  },
+  "3": {
+   "title": "Wisdom & Expression",
+   "traits": "Optimistic, communicative and principled. Often drawn to teaching, guidance and learning.",
+   "strengths": [
+    "Communication",
+    "Idealism and ethics",
+    "Mentoring ability"
+   ],
+   "challenges": [
+    "Over-confidence or preaching",
+    "Scattered focus",
+    "Resistance to being corrected"
+   ],
+   "direction": "Tends toward education, advisory, legal, creative or managerial paths.",
+   "supportive": [
+    1,
+    2,
+    9
+   ]
+  },
+  "4": {
+   "title": "Structure & Independent Thinking",
+   "traits": "Unconventional, practical and analytical. Often questions the norm and works in unusual ways.",
+   "strengths": [
+    "Analytical ability",
+    "Persistence",
+    "Practical problem-solving"
+   ],
+   "challenges": [
+    "Sudden changes of direction",
+    "Stubbornness",
+    "Feeling misunderstood"
+   ],
+   "direction": "Tends toward technical, research, investigative or unconventional careers.",
+   "supportive": [
+    5,
+    6,
+    8
+   ]
+  },
+  "5": {
+   "title": "Communication & Adaptability",
+   "traits": "Quick-minded, curious and versatile. Often enjoys variety, travel and exchange of ideas.",
+   "strengths": [
+    "Fast learning",
+    "Business and communication skills",
+    "Adaptability"
+   ],
+   "challenges": [
+    "Restlessness",
+    "Nervous energy",
+    "Difficulty with routine"
+   ],
+   "direction": "Tends toward trade, media, sales, analytics and roles with variety.",
+   "supportive": [
+    1,
+    3,
+    6
+   ]
+  },
+  "6": {
+   "title": "Harmony & Aesthetics",
+   "traits": "Warm, charming and relationship-oriented. Often values comfort, beauty and family.",
+   "strengths": [
+    "Charm and creativity",
+    "Care for family and community",
+    "Sense of aesthetics"
+   ],
+   "challenges": [
+    "Over-indulgence",
+    "Possessiveness",
+    "Seeking comfort over effort"
+   ],
+   "direction": "Tends toward arts, hospitality, design, fashion, wellness and service roles.",
+   "supportive": [
+    4,
+    5,
+    8
+   ]
+  },
+  "7": {
+   "title": "Introspection & Detachment",
+   "traits": "Reflective, intuitive and independent. Often interested in research, spirituality and inner life.",
+   "strengths": [
+    "Deep thinking",
+    "Intuition",
+    "Independence"
+   ],
+   "challenges": [
+    "Withdrawal or isolation",
+    "Unpredictable moods",
+    "Difficulty expressing feelings"
+   ],
+   "direction": "Tends toward research, spiritual, analytical or specialised fields.",
+   "supportive": [
+    1,
+    2,
+    4
+   ]
+  },
+  "8": {
+   "title": "Discipline & Perseverance",
+   "traits": "Serious, hard-working and patient. Often builds results slowly through sustained effort.",
+   "strengths": [
+    "Discipline and endurance",
+    "Sense of responsibility",
+    "Long-term planning"
+   ],
+   "challenges": [
+    "Delays and heavy workload",
+    "Pessimism or rigidity",
+    "Appearing reserved"
+   ],
+   "direction": "Tends toward management, administration, law, real estate and long-horizon work.",
+   "supportive": [
+    4,
+    5,
+    6
+   ]
+  },
+  "9": {
+   "title": "Courage & Energy",
+   "traits": "Energetic, courageous and action-oriented. Often protective, competitive and quick to act.",
+   "strengths": [
+    "Courage and stamina",
+    "Decisiveness",
+    "Protective nature"
+   ],
+   "challenges": [
+    "Anger or impatience",
+    "Taking risks",
+    "Arguments"
+   ],
+   "direction": "Tends toward leadership, sports, defence, engineering, surgery or entrepreneurial roles.",
+   "supportive": [
+    1,
+    3,
+    6
+   ]
+  }
+ },
+ "compound": {
+  "10": "Wheel of Fortune — associated with rises and falls, self-reliance and honour earned through effort.",
+  "11": "Often read as a caution number — hidden challenges and the need for careful judgment.",
+  "12": "Traditionally linked with anxiety and the feeling of being tested; advises clear thinking and avoiding self-doubt.",
+  "13": "Associated with upheaval and transformation; progress through hard work and adaptation.",
+  "14": "Associated with movement, change and communication; benefits from caution in speculation and travel.",
+  "15": "Associated with charm, persuasion and artistic or musical talent; advises ethical use of influence.",
+  "16": "Often read as a warning of sudden setbacks and ego-driven decisions; values humility and planning.",
+  "17": "Often called the 'Star of the Magi' — associated with inner peace, spiritual strength and lasting recognition.",
+  "18": "Associated with conflict between spiritual and material aims; advises avoiding disputes and deception.",
+  "19": "Often called 'Prince of Heaven' — associated with leadership, success after effort and social standing.",
+  "20": "Associated with awakening, judgement and new purpose; progress through sound decisions.",
+  "21": "Often called 'Crown of the Magi' — associated with advancement, honour and success after perseverance.",
+  "22": "Associated with caution — idealism that needs a practical footing and good counsel.",
+  "23": "Often called the 'Royal Star of the Lion' — associated with support from seniors and success through skill.",
+  "24": "Associated with affection, harmony in relationships and favourable support from others.",
+  "25": "Associated with observation, analysis and learning through experience; benefits from patience.",
+  "26": "Associated with partnerships; advises care in joint ventures and financial dealings.",
+  "27": "Often called the 'Sceptre' — associated with authority, creative power and rewards for effort.",
+  "28": "Associated with ambition and contradiction — strength through persistence, with care over trust and money.",
+  "29": "Associated with uncertainty in relationships and trust; advises careful choice of partners and advisers.",
+  "30": "Associated with thoughtfulness, independence and deep reflection.",
+  "31": "Associated with self-reliance and a private nature; benefits from teamwork and openness.",
+  "32": "Associated with communication and persuasion; combines well with Mercury-ruled work and negotiation.",
+  "33": "Associated with expressive, communicative energy; benefits from clear priorities.",
+  "34": "Associated with practical effort and steady growth; avoid taking on too much at once.",
+  "35": "Associated with scholarship, curiosity and learning through mistakes.",
+  "36": "Associated with warmth, creativity and loyalty; guard against over-giving.",
+  "37": "Associated with friendship, partnership and goodwill; benefits from commitment.",
+  "38": "Associated with determination and perseverance in the face of delay.",
+  "39": "Associated with self-expression and independence; benefits from patience.",
+  "40": "Associated with organisation, method and pragmatic thinking.",
+  "41": "Associated with leadership potential, ingenuity and strong personal drive.",
+  "42": "Associated with cooperation and creative collaboration; watch for dependence on others.",
+  "43": "Associated with unconventional thinking and sudden change; advises stability in decisions.",
+  "44": "Associated with discipline and structure; guard against rigidity.",
+  "45": "Associated with ambition and resourcefulness; benefits from careful planning.",
+  "46": "Associated with practical creativity and dependable effort.",
+  "47": "Associated with the pursuit of success through skill and focused work.",
+  "48": "Associated with artistic and intellectual ability; benefits from consistency.",
+  "49": "Associated with innovation and energy; benefits from thorough follow-through.",
+  "50": "Associated with business sense, versatility and quick thinking.",
+  "51": "Associated with leadership, courage and decisive action.",
+  "52": "Associated with intuition and deep thinking; benefits from clear goals."
+ },
+ "kua": {
+  "1": "Kua 1 (Water, East Group) is traditionally linked with adaptability, intuition and communication.",
+  "2": "Kua 2 (Earth, West Group) is traditionally linked with nurturing, patience and practicality.",
+  "3": "Kua 3 (Wood, East Group) is traditionally linked with growth, energy and initiative.",
+  "4": "Kua 4 (Wood, East Group) is traditionally linked with creativity, flexibility and gentle persuasion.",
+  "6": "Kua 6 (Metal, West Group) is traditionally linked with leadership, discipline and responsibility.",
+  "7": "Kua 7 (Metal, West Group) is traditionally linked with charm, expression and sociability.",
+  "8": "Kua 8 (Earth, West Group) is traditionally linked with steadiness, reflection and perseverance.",
+  "9": "Kua 9 (Fire, East Group) is traditionally linked with vision, passion and recognition."
+ },
+ "relations": {
+  "friendly": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    9
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    8
+   ]
+  ],
+  "challenging": [
+   [
+    1,
+    8
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    3,
+    6
+   ]
+  ],
+  "note": "A common starter chart of planetary friendships; schools differ. Pairs not listed are treated as neutral."
+ },
+ "disclaimer": "Numerology is a traditional belief system and not a scientifically proven method of prediction. Results are for education and self-reflection and are not a substitute for professional medical, legal, financial or psychological advice."
+}
