@@ -1,6 +1,6 @@
 # K Siddhartha – Premium WordPress Theme
 
-Theme folder: `wp-content/themes/ksiddhartha-premium`
+Theme folder: `wp-content/themes/ksiddhartha-premium` — or upload the ready-made `ksiddhartha-premium.zip` in this folder (Appearance → Themes → Add New → Upload Theme).
 
 ## Install
 1. Zip the `ksiddhartha-premium` folder, then WordPress Admin → Appearance → Themes → Add New → Upload Theme → Activate.
