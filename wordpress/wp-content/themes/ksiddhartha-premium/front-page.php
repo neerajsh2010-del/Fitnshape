@@ -1,8 +1,8 @@
 <?php get_header();
 $books = [
- ['Goa – Shaping India’s New Brand','book-goa.jpg'],['Managing Himalayan Disasters','book-himalaya.jpg'],
- ['Plan by Nature, Design with Technology','book-plan.jpg'],['अंतरिक्ष – एक दुनिया का विज्ञान, अर्थ, राजनीति एवं भविष्य','book-antriksh.jpg'],
- ['Nation, State, Territory and Geopolitics','book-nation.jpg'],['Geopolitics: Decoding Intents, Lies, Narratives and Futures','book-geopolitics.jpg'],
+ ['Goa – Shaping India’s New Brand','book-goa.webp'],['Managing Himalayan Disasters','book-himalaya.webp'],
+ ['Plan by Nature, Design with Technology','book-plan.webp'],['अंतरिक्ष – एक दुनिया का विज्ञान, अर्थ, राजनीति एवं भविष्य','book-antriksh.webp'],
+ ['Nation, State, Territory and Geopolitics','book-nation.webp'],['Geopolitics: Decoding Intents, Lies, Narratives and Futures','book-geopolitics.webp'],
 ];
 $quotes = [
  ['Curiosity is the greatest knowledge, peace is the greatest happiness and luxury.','On Power'],
@@ -28,7 +28,7 @@ $services = [
 		<p class="lead">Advisor to international and state governments, earth scientist and mentor of 1600+ civil servants — author of 50 books and 116 research articles.</p>
 		<div class="actions"><a class="btn" href="#books">Explore the Books</a><a class="btn ghost" href="<?php echo esc_url(get_permalink(get_option('page_for_posts')) ?: home_url('/blog/')); ?>">Read the Journal →</a></div>
 	</div>
-	<div class="hero-photo"><img src="<?php echo ksp_img('hero.jpg'); ?>" alt="K Siddhartha" width="310" height="466"><div class="badge"><b>50</b>Books authored</div></div>
+	<div class="hero-photo"><img src="<?php echo ksp_img('hero-310.webp'); ?>" alt="Portrait of K Siddhartha, strategic thinker and author" width="310" height="466" fetchpriority="high" decoding="async"><div class="badge"><b>50</b>Books authored</div></div>
 </div>
 </section>
 
@@ -40,7 +40,7 @@ $services = [
 </ul></div></section>
 
 <section class="s" id="about"><div class="wrap about">
-	<div class="rv"><img src="<?php echo ksp_img('portrait.jpg'); ?>" alt="K Siddhartha with his books" loading="lazy"></div>
+	<div class="rv"><img src="<?php echo ksp_img('portrait-640.webp'); ?>" srcset="<?php echo ksp_img('portrait-640.webp'); ?> 640w, <?php echo ksp_img('portrait-1000.webp'); ?> 1000w" sizes="(max-width:960px) 100vw, 480px" alt="K Siddhartha with some of his 50 books" width="640" height="640" loading="lazy" decoding="async"></div>
 	<div class="rv">
 		<span class="eyebrow">Person &amp; Personality</span>
 		<h2>Academician, author, mentor and strategic mind.</h2>
@@ -63,7 +63,7 @@ $services = [
 	<div class="s-head rv"><span class="eyebrow">Author of 50 Books</span><h2>Featured books</h2><p style="color:var(--muted)">From geopolitics and disaster management to space and sustainable planning.</p></div>
 	<div class="grid g3">
 	<?php foreach ($books as $b): ?>
-		<article class="card book rv"><div class="imgw"><img src="<?php echo ksp_img($b[1]); ?>" alt="<?php echo esc_attr($b[0]); ?>" loading="lazy"></div><div class="pad"><h3 style="margin:0"><?php echo esc_html($b[0]); ?></h3><span class="meta">K Siddhartha</span></div></article>
+		<article class="card book rv"><div class="imgw"><img src="<?php echo ksp_img($b[1]); ?>" alt="Book cover: <?php echo esc_attr($b[0]); ?>" width="480" height="640" loading="lazy" decoding="async"></div><div class="pad"><h3 style="margin:0"><?php echo esc_html($b[0]); ?></h3><span class="meta">K Siddhartha</span></div></article>
 	<?php endforeach; ?>
 	</div>
 </div></section>

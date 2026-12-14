@@ -10,13 +10,13 @@
 				<?php foreach (['ksp_twitter'=>'X','ksp_facebook'=>'f','ksp_instagram'=>'ig','ksp_linkedin'=>'in','ksp_youtube'=>'▶'] as $k=>$l) { $u = $s($k); if ($u) echo '<a href="'.$u.'" target="_blank" rel="noopener" aria-label="'.esc_attr($k).'">'.esc_html($l).'</a>'; } ?>
 			</div>
 		</div>
-		<div><h4>Explore</h4>
+		<div><p class="fh">Explore</p>
 			<?php wp_nav_menu(['theme_location'=>'footer','container'=>false,'fallback_cb'=>function(){ echo '<ul><li><a href="'.esc_url(home_url('/#about')).'">About</a></li><li><a href="'.esc_url(home_url('/#books')).'">Books</a></li><li><a href="'.esc_url(home_url('/#philosophy')).'">Philosophy</a></li><li><a href="'.esc_url(get_permalink(get_option('page_for_posts')) ?: home_url('/blog/')).'">Journal</a></li></ul>'; }]); ?>
 		</div>
-		<div><h4>Expertise</h4>
+		<div><p class="fh">Expertise</p>
 			<ul><li>Geopolitics</li><li>Earth Sciences</li><li>Civil Services Mentoring</li><li>Policy Advisory</li></ul>
 		</div>
-		<div><h4>Join the community</h4>
+		<div><p class="fh">Join the community</p>
 			<p style="margin:0">Fresh essays and analysis in your inbox.</p>
 			<form class="news" method="post" action="<?php echo esc_url(get_theme_mod('ksp_newsletter') ?: '#'); ?>">
 				<input type="email" name="email" placeholder="Your email" required aria-label="Email"><button type="submit">Join</button>

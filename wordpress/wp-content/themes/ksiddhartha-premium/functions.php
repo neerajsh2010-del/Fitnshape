@@ -1,6 +1,8 @@
 <?php
 if (!defined('ABSPATH')) exit;
 
+require_once get_template_directory() . '/inc/seo.php';
+
 function ksp_setup() {
 	load_theme_textdomain('ksp', get_template_directory() . '/languages');
 	add_theme_support('title-tag');
@@ -32,10 +34,10 @@ function ksp_customize($c) {
 		'ksp_email'=>['Contact email',''], 'ksp_twitter'=>['X / Twitter URL','https://twitter.com/K_Siddhartha_'],
 		'ksp_facebook'=>['Facebook URL','https://facebook.com/mentor.ksiddhartha'],'ksp_instagram'=>['Instagram URL','https://instagram.com/k._siddhartha/'],
 		'ksp_linkedin'=>['LinkedIn URL','https://linkedin.com/in/ksiddhartha1/'],'ksp_youtube'=>['YouTube URL','https://youtube.com/channel/UCc66aoKVfirr3nt2Fp4ydxQ'],
-		'ksp_newsletter'=>['Newsletter form action URL (optional)',''],
+		'ksp_newsletter'=>['Newsletter form action URL (optional)',''],'ksp_desc'=>['Default meta description (max 160 chars)',''],
 	];
 	foreach ($fields as $id=>$f) {
-		$c->add_setting($id, ['default'=>$f[1],'sanitize_callback'=>$id==='ksp_email'?'sanitize_email':'esc_url_raw']);
+		$c->add_setting($id, ['default'=>$f[1],'sanitize_callback'=>$id==='ksp_email'?'sanitize_email':($id==='ksp_desc'?'sanitize_text_field':'esc_url_raw')]);
 		$c->add_control($id, ['label'=>$f[0],'section'=>'ksp','type'=>'text']);
 	}
 }
@@ -60,17 +62,23 @@ function ksp_menu_fallback() {
 /* On activation: create pages, set static front page + blog page, create menu */
 function ksp_activate() {
 	if (get_option('ksp_seeded')) return;
+	foreach ([1] as $p) { if (get_post($p) && get_post($p)->post_name === 'hello-world') wp_delete_post($p, true); }
+	if (($sp = get_page_by_path('sample-page'))) wp_delete_post($sp->ID, true);
 	$home = wp_insert_post(['post_title'=>'Home','post_type'=>'page','post_status'=>'publish']);
 	$blog = wp_insert_post(['post_title'=>'Journal','post_name'=>'blog','post_type'=>'page','post_status'=>'publish']);
 	$about = wp_insert_post(['post_title'=>'About','post_type'=>'page','post_status'=>'publish','post_content'=>'Strategic thinker, geostrategist, knowledge and perception management consultant, thought-leadership trainer and advisor to several international and state governments.']);
 	update_option('show_on_front', 'page');
 	update_option('page_on_front', $home);
 	update_option('page_for_posts', $blog);
+	$mk = function ($title, $tpl, $body = '') {
+		$id = wp_insert_post(['post_title'=>$title,'post_type'=>'page','post_status'=>'publish','post_content'=>$body]);
+		update_post_meta($id, '_wp_page_template', $tpl); return $id;
+	};
+	$books = $mk('Books', 'page-books.php'); $mentor = $mk('Mentorship', 'page-mentorship.php'); $media = $mk('Media', 'page-media.php');
 	$menu = wp_create_nav_menu('Primary');
-	foreach ([['About','#about'],['Books','#books'],['Philosophy','#philosophy']] as $i) {
-		wp_update_nav_menu_item($menu, 0, ['menu-item-title'=>$i[0],'menu-item-url'=>home_url('/') . $i[1],'menu-item-status'=>'publish']);
-	}
-	wp_update_nav_menu_item($menu, 0, ['menu-item-title'=>'Journal','menu-item-object'=>'page','menu-item-object-id'=>$blog,'menu-item-type'=>'post_type','menu-item-status'=>'publish']);
+	$add = fn($t, $id) => wp_update_nav_menu_item($menu, 0, ['menu-item-title'=>$t,'menu-item-object'=>'page','menu-item-object-id'=>$id,'menu-item-type'=>'post_type','menu-item-status'=>'publish']);
+	wp_update_nav_menu_item($menu, 0, ['menu-item-title'=>'About','menu-item-url'=>home_url('/') . '#about','menu-item-status'=>'publish']);
+	$add('Books', $books); $add('Mentorship', $mentor); $add('Media', $media); $add('Journal', $blog);
 	wp_update_nav_menu_item($menu, 0, ['menu-item-title'=>'Invite as Advisor','menu-item-url'=>home_url('/#contact'),'menu-item-classes'=>'cta','menu-item-status'=>'publish']);
 	$loc = get_theme_mod('nav_menu_locations', []); $loc['primary'] = $menu; set_theme_mod('nav_menu_locations', $loc);
 	update_option('ksp_seeded', 1);

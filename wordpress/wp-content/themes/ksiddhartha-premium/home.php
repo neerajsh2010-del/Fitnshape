@@ -11,7 +11,7 @@
 	<?php if (have_posts()) :
 		if (!is_paged()) { the_post(); ?>
 		<article <?php post_class('card feat post-card rv'); ?>>
-			<a class="thumb" href="<?php the_permalink(); ?>"><?php if (has_post_thumbnail()) the_post_thumbnail('large'); ?></a>
+			<a class="thumb" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>"><?php if (has_post_thumbnail()) the_post_thumbnail('large'); ?></a>
 			<div class="pad"><span class="cat">Featured</span><h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
 			<p style="color:var(--muted)"><?php echo esc_html(wp_trim_words(get_the_excerpt(), 38)); ?></p>
 			<div class="meta"><span><?php echo get_the_date(); ?></span><span><?php echo ksp_reading_time(); ?> min read</span></div>

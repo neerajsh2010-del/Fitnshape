@@ -1,6 +1,6 @@
 <article <?php post_class('card post-card rv'); ?>>
-	<a class="thumb" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
-		<?php if (has_post_thumbnail()) the_post_thumbnail('ksp-card', ['loading'=>'lazy']); ?>
+	<a class="thumb" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>">
+		<?php if (has_post_thumbnail()) the_post_thumbnail('ksp-card', ['loading'=>'lazy','alt'=>the_title_attribute(['echo'=>false])]); ?>
 	</a>
 	<div class="pad">
 		<?php $c = get_the_category(); if ($c) echo '<span class="cat">' . esc_html($c[0]->name) . '</span>'; ?>

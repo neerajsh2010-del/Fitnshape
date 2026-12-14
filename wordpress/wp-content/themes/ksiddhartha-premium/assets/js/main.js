@@ -6,7 +6,7 @@
 		if(p)p.style.width=(max>0?y/max*100:0)+'%';
 		if(t)t.classList.toggle('show',y>600);
 	}
-	addEventListener('scroll',onScroll,{passive:true});onScroll();
+	var tick=false;addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){onScroll();tick=false})}},{passive:true});requestAnimationFrame(onScroll);
 	if(t)t.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
 	var b=d.getElementById('menuBtn');
 	if(b)b.onclick=function(){var o=d.body.classList.toggle('menu-open');b.setAttribute('aria-expanded',o)};
