@@ -1,0 +1,11 @@
+<article <?php post_class('card post-card rv'); ?>>
+	<a class="thumb" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
+		<?php if (has_post_thumbnail()) the_post_thumbnail('ksp-card', ['loading'=>'lazy']); ?>
+	</a>
+	<div class="pad">
+		<?php $c = get_the_category(); if ($c) echo '<span class="cat">' . esc_html($c[0]->name) . '</span>'; ?>
+		<h3 style="margin:0"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+		<p style="margin:0;color:var(--muted);font-size:.95rem"><?php echo esc_html(wp_trim_words(get_the_excerpt(), 24)); ?></p>
+		<div class="meta" style="margin-top:auto"><span><?php echo get_the_date(); ?></span><span><?php echo ksp_reading_time(); ?> min read</span></div>
+	</div>
+</article>

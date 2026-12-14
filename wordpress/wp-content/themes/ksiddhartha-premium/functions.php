@@ -1,0 +1,94 @@
+<?php
+if (!defined('ABSPATH')) exit;
+
+function ksp_setup() {
+	load_theme_textdomain('ksp', get_template_directory() . '/languages');
+	add_theme_support('title-tag');
+	add_theme_support('post-thumbnails');
+	add_theme_support('automatic-feed-links');
+	add_theme_support('html5', ['search-form','comment-form','comment-list','gallery','caption','style','script']);
+	add_theme_support('responsive-embeds');
+	add_theme_support('wp-block-styles');
+	add_theme_support('custom-logo', ['height'=>60,'width'=>240,'flex-width'=>true,'flex-height'=>true]);
+	add_image_size('ksp-card', 800, 500, true);
+	register_nav_menus(['primary'=>__('Primary Menu','ksp'),'footer'=>__('Footer Menu','ksp')]);
+}
+add_action('after_setup_theme', 'ksp_setup');
+
+function ksp_assets() {
+	wp_enqueue_style('ksp-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&display=swap', [], null);
+	wp_enqueue_style('ksp-style', get_stylesheet_uri(), [], wp_get_theme()->get('Version'));
+	wp_enqueue_script('ksp-main', get_template_directory_uri() . '/assets/js/main.js', [], wp_get_theme()->get('Version'), true);
+	if (is_singular() && comments_open() && get_option('thread_comments')) wp_enqueue_script('comment-reply');
+}
+add_action('wp_enqueue_scripts', 'ksp_assets');
+
+function ksp_img($f) { return esc_url(get_template_directory_uri() . '/assets/img/' . $f); }
+
+/* Customizer: social links, contact, hero text */
+function ksp_customize($c) {
+	$c->add_section('ksp', ['title'=>__('Site Details','ksp'),'priority'=>30]);
+	$fields = [
+		'ksp_email'=>['Contact email',''], 'ksp_twitter'=>['X / Twitter URL','https://twitter.com/K_Siddhartha_'],
+		'ksp_facebook'=>['Facebook URL','https://facebook.com/mentor.ksiddhartha'],'ksp_instagram'=>['Instagram URL','https://instagram.com/k._siddhartha/'],
+		'ksp_linkedin'=>['LinkedIn URL','https://linkedin.com/in/ksiddhartha1/'],'ksp_youtube'=>['YouTube URL','https://youtube.com/channel/UCc66aoKVfirr3nt2Fp4ydxQ'],
+		'ksp_newsletter'=>['Newsletter form action URL (optional)',''],
+	];
+	foreach ($fields as $id=>$f) {
+		$c->add_setting($id, ['default'=>$f[1],'sanitize_callback'=>$id==='ksp_email'?'sanitize_email':'esc_url_raw']);
+		$c->add_control($id, ['label'=>$f[0],'section'=>'ksp','type'=>'text']);
+	}
+}
+add_action('customize_register', 'ksp_customize');
+
+function ksp_reading_time($id = null) {
+	return max(1, (int) ceil(str_word_count(wp_strip_all_tags(get_post_field('post_content', $id))) / 220));
+}
+
+/* Posts per page on blog, nicer excerpts */
+add_filter('excerpt_length', fn() => 28);
+add_filter('excerpt_more', fn() => '…');
+
+/* Menu fallback */
+function ksp_menu_fallback() {
+	$items = ['About'=>'#about','Books'=>'#books','Philosophy'=>'#philosophy','Journal'=>get_permalink(get_option('page_for_posts')) ?: home_url('/blog/'),'Contact'=>'#contact'];
+	echo '<ul>';
+	foreach ($items as $l=>$u) echo '<li><a href="' . esc_url(strpos($u,'#')===0 ? home_url('/') . $u : $u) . '">' . esc_html($l) . '</a></li>';
+	echo '<li class="cta"><a href="' . esc_url(home_url('/#contact')) . '">Invite as Advisor</a></li></ul>';
+}
+
+/* On activation: create pages, set static front page + blog page, create menu */
+function ksp_activate() {
+	if (get_option('ksp_seeded')) return;
+	$home = wp_insert_post(['post_title'=>'Home','post_type'=>'page','post_status'=>'publish']);
+	$blog = wp_insert_post(['post_title'=>'Journal','post_name'=>'blog','post_type'=>'page','post_status'=>'publish']);
+	$about = wp_insert_post(['post_title'=>'About','post_type'=>'page','post_status'=>'publish','post_content'=>'Strategic thinker, geostrategist, knowledge and perception management consultant, thought-leadership trainer and advisor to several international and state governments.']);
+	update_option('show_on_front', 'page');
+	update_option('page_on_front', $home);
+	update_option('page_for_posts', $blog);
+	$menu = wp_create_nav_menu('Primary');
+	foreach ([['About','#about'],['Books','#books'],['Philosophy','#philosophy']] as $i) {
+		wp_update_nav_menu_item($menu, 0, ['menu-item-title'=>$i[0],'menu-item-url'=>home_url('/') . $i[1],'menu-item-status'=>'publish']);
+	}
+	wp_update_nav_menu_item($menu, 0, ['menu-item-title'=>'Journal','menu-item-object'=>'page','menu-item-object-id'=>$blog,'menu-item-type'=>'post_type','menu-item-status'=>'publish']);
+	wp_update_nav_menu_item($menu, 0, ['menu-item-title'=>'Invite as Advisor','menu-item-url'=>home_url('/#contact'),'menu-item-classes'=>'cta','menu-item-status'=>'publish']);
+	$loc = get_theme_mod('nav_menu_locations', []); $loc['primary'] = $menu; set_theme_mod('nav_menu_locations', $loc);
+	update_option('ksp_seeded', 1);
+}
+add_action('after_switch_theme', 'ksp_activate');
+
+/* Contact form (no plugin needed) */
+function ksp_handle_contact() {
+	if (!isset($_POST['ksp_nonce']) || !wp_verify_nonce($_POST['ksp_nonce'], 'ksp_contact') || !empty($_POST['website'])) wp_die('Invalid request');
+	$name = sanitize_text_field($_POST['name'] ?? ''); $email = sanitize_email($_POST['email'] ?? ''); $msg = sanitize_textarea_field($_POST['message'] ?? '');
+	$to = get_theme_mod('ksp_email') ?: get_option('admin_email');
+	$ok = $name && is_email($email) && $msg && wp_mail($to, "New enquiry from $name", $msg . "\n\n$name <$email>", ['Reply-To: ' . $email]);
+	wp_safe_redirect(add_query_arg('sent', $ok ? '1' : '0', wp_get_referer() ?: home_url('/')) . '#contact'); exit;
+}
+add_action('admin_post_nopriv_ksp_contact', 'ksp_handle_contact');
+add_action('admin_post_ksp_contact', 'ksp_handle_contact');
+
+/* Blog: category filter, search only posts */
+add_action('pre_get_posts', function ($q) {
+	if (!is_admin() && $q->is_main_query() && $q->is_search()) $q->set('post_type', 'post');
+});
