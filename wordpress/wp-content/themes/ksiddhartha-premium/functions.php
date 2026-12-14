@@ -74,7 +74,7 @@ function ksp_activate() {
 		$id = wp_insert_post(['post_title'=>$title,'post_type'=>'page','post_status'=>'publish','post_content'=>$body]);
 		update_post_meta($id, '_wp_page_template', $tpl); return $id;
 	};
-	$books = $mk('Books', 'page-books.php'); $mentor = $mk('Mentorship', 'page-mentorship.php'); $media = $mk('Media', 'page-media.php');
+	$books = $mk('Books', 'page-books.php'); $mentor = $mk('Mentorship', 'page-mentorship.php'); $media = $mk('Media', 'page-media.php'); $mk('Videos', 'page-videos.php'); $mk('Photo Gallery', 'page-gallery.php');
 	$menu = wp_create_nav_menu('Primary');
 	$add = fn($t, $id) => wp_update_nav_menu_item($menu, 0, ['menu-item-title'=>$t,'menu-item-object'=>'page','menu-item-object-id'=>$id,'menu-item-type'=>'post_type','menu-item-status'=>'publish']);
 	wp_update_nav_menu_item($menu, 0, ['menu-item-title'=>'About','menu-item-url'=>home_url('/') . '#about','menu-item-status'=>'publish']);

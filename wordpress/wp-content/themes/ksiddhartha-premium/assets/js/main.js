@@ -32,3 +32,22 @@
 	var c=d.getElementById('copyLink');
 	if(c)c.onclick=function(){navigator.clipboard.writeText(location.href);c.textContent='Copied ✓'};
 })();
+/* video facades (load YouTube only on click, privacy-enhanced) + "show more" */
+document.addEventListener('click',function(e){
+	var b=e.target.closest('.vbtn');
+	if(b){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='YouTube video';b.replaceWith(f);return}
+	var m=e.target.closest('.vmore');
+	if(m){m.closest('.vgroup').querySelectorAll('.more').forEach(function(x){x.hidden=false});m.parentNode.remove()}
+});
+/* gallery lightbox */
+(function(){
+	var lb=document.getElementById('lb');if(!lb)return;
+	var items=[].slice.call(document.querySelectorAll('.gi')),i=0,im=lb.querySelector('img'),cp=lb.querySelector('figcaption'),last;
+	function show(n){i=(n+items.length)%items.length;im.src=items[i].href;im.alt=items[i].dataset.cap;cp.textContent=items[i].dataset.cap}
+	function open(n){last=document.activeElement;show(n);lb.hidden=false;lb.querySelector('.lbx').focus()}
+	function close(){lb.hidden=true;if(last)last.focus()}
+	items.forEach(function(a,n){a.addEventListener('click',function(e){e.preventDefault();open(n)})});
+	lb.querySelector('.lbx').onclick=close;lb.querySelector('.lbp').onclick=function(){show(i-1)};lb.querySelector('.lbn').onclick=function(){show(i+1)};
+	lb.addEventListener('click',function(e){if(e.target===lb)close()});
+	document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
+})();

@@ -13,6 +13,6 @@ $yt = get_theme_mod('ksp_youtube', 'https://youtube.com/channel/UCc66aoKVfirr3nt
 <section class="s" style="background:#fff"><div class="wrap">
 	<div class="s-head c rv"><span class="eyebrow">Press</span><h2>Published &amp; quoted in</h2></div>
 	<div class="media-logos rv"><?php foreach ($press as $p) echo '<span>' . esc_html($p) . '</span>'; ?></div>
-	<p style="text-align:center;margin-top:40px"><a class="btn dark" href="<?php echo esc_url(get_permalink(get_option('page_for_posts')) ?: home_url('/blog/')); ?>">Read the articles</a> <a class="btn" href="<?php echo esc_url($yt); ?>" target="_blank" rel="noopener">Watch on YouTube</a></p>
+	<p style="text-align:center;margin-top:40px"><a class="btn dark" href="<?php echo esc_url(get_permalink(get_option('page_for_posts')) ?: home_url('/blog/')); ?>">Read the articles</a> <a class="btn" href="<?php echo esc_url(home_url('/videos/')); ?>">Watch videos</a> <a class="btn dark" href="<?php echo esc_url(home_url('/photo-gallery/')); ?>">Photo gallery</a> <a class="btn" href="<?php echo esc_url($yt); ?>" target="_blank" rel="noopener">YouTube channel</a></p>
 </div></section>
 <?php get_footer();

@@ -19,6 +19,9 @@ Tools → Import → WordPress (install the importer), choose `import/ksiddharth
 - Accessible: skip link, landmarks, visible focus, AA contrast, 44px tap targets, reduced-motion support.
 - Measured with Lighthouse on a real WordPress 6.9 install (local): Performance 98–100, Accessibility 98–100, Best Practices 100, SEO 100 (mobile and desktop). No horizontal overflow from 320px to 1920px.
 
+## Extra pages
+Activation also creates **Videos** (186 YouTube videos from the old site, loaded only on click via privacy-enhanced embeds) and **Photo Gallery** (23 photos, keyboard-friendly lightbox). Both are linked from the Media page. Video titles could not be fetched from YouTube in my environment, so thumbnails carry generic labels; rename in `data/videos.json` if wanted.
+
 ## Content source
 Copy, quotes, book covers and social links come from https://www.ksiddhartha.com/. Books (41 titles) are bundled in `data/books.json` with optimised covers.
 
