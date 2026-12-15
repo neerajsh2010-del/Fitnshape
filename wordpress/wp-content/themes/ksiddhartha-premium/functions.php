@@ -66,7 +66,8 @@ function ksp_activate() {
 	if (($sp = get_page_by_path('sample-page'))) wp_delete_post($sp->ID, true);
 	$home = wp_insert_post(['post_title'=>'Home','post_type'=>'page','post_status'=>'publish']);
 	$blog = wp_insert_post(['post_title'=>'Journal','post_name'=>'blog','post_type'=>'page','post_status'=>'publish']);
-	$about = wp_insert_post(['post_title'=>'About','post_type'=>'page','post_status'=>'publish','post_content'=>'Strategic thinker, geostrategist, knowledge and perception management consultant, thought-leadership trainer and advisor to several international and state governments.']);
+	$about_body = '<h2>Strategic thinker, earth scientist and author</h2><p>K Siddhartha is a strategic thinker, geostrategist, knowledge and perception management consultant, thought-leadership trainer and advisor to several international and state governments. He is a distinguished earth scientist and educationist, mentor of 1600+ civil servants, film personalities, entrepreneurs and policy makers, and author of 50 books and 116 research articles.</p><p>As a mentor he has guided 1600+ students into the IAS, IFS, IPS, IRS and other civil services, with over 20 years of experience in mentoring for earth sciences. His books span cosmology, geology, meteorology, oceanography, environmental sciences, human geography, international relations and history.</p><p>As an international speaker he has addressed seminars in Frankfurt, London and Bucharest on palaeogeography, neocolonialism, branding India, hazard perception, advertisement trends and thought leadership. As an academician, he is pursuing research in the palaeogeographic reconstruction of the whole world.</p>';
+	$about = wp_insert_post(['post_title'=>'About','post_type'=>'page','post_status'=>'publish','post_content'=>$about_body]);
 	update_option('show_on_front', 'page');
 	update_option('page_on_front', $home);
 	update_option('page_for_posts', $blog);

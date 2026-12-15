@@ -33,10 +33,10 @@ $services = [
 </section>
 
 <section class="stats rv"><div class="wrap"><ul>
-	<li><b data-count="50" data-suffix="+">0</b><span>Books</span></li>
-	<li><b data-count="116">0</b><span>Research articles</span></li>
-	<li><b data-count="1600" data-suffix="+">0</b><span>Civil servants mentored</span></li>
-	<li><b data-count="20" data-suffix="+">0</b><span>Years of mentoring</span></li>
+	<li><b data-count="50" data-suffix="+">50+</b><span>Books</span></li>
+	<li><b data-count="116">116</b><span>Research articles</span></li>
+	<li><b data-count="1600" data-suffix="+">1600+</b><span>Civil servants mentored</span></li>
+	<li><b data-count="20" data-suffix="+">20+</b><span>Years of mentoring</span></li>
 </ul></div></section>
 
 <section class="s" id="about"><div class="wrap about">

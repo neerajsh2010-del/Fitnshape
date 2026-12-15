@@ -11,7 +11,7 @@
 	var b=d.getElementById('menuBtn');
 	if(b)b.onclick=function(){var o=d.body.classList.toggle('menu-open');b.setAttribute('aria-expanded',o)};
 	d.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){d.body.classList.remove('menu-open')})});
-	var els=d.querySelectorAll('.rv');
+	var els=d.querySelectorAll('.rv');setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2500);
 	if('IntersectionObserver' in window){
 		var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
 		els.forEach(function(e){io.observe(e)});
