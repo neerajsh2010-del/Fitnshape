@@ -3,7 +3,7 @@
 get_header();
 $projects = json_decode(file_get_contents(get_template_directory() . '/data/projects.json'), true) ?: [];
 ?>
-<div class="page-hero"><div class="wrap"><span class="eyebrow">Research &amp; Initiatives</span><h1>Projects</h1><p>Long-term initiatives in knowledge mapping, palaeogeography and education.</p></div></div>
+<div class="page-hero"><div class="wrap"><?php ksp_crumbs(); ?><span class="eyebrow">Research &amp; Initiatives</span><h1>Projects</h1><p>Long-term initiatives in knowledge mapping, palaeogeography and education.</p></div></div>
 <section class="s"><div class="wrap">
 <?php foreach ($projects as $n => $p): ?>
 	<article class="entry" style="max-width:860px;padding-bottom:70px" id="<?php echo esc_attr(sanitize_title($p['title'])); ?>">

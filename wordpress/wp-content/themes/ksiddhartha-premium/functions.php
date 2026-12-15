@@ -18,13 +18,13 @@ function ksp_setup() {
 add_action('after_setup_theme', 'ksp_setup');
 
 function ksp_assets() {
-	wp_enqueue_style('ksp-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&display=swap', [], null);
 	wp_enqueue_style('ksp-style', get_stylesheet_uri(), [], wp_get_theme()->get('Version'));
 	wp_enqueue_script('ksp-main', get_template_directory_uri() . '/assets/js/main.js', [], wp_get_theme()->get('Version'), true);
 	if (is_singular() && comments_open() && get_option('thread_comments')) wp_enqueue_script('comment-reply');
 }
 add_action('wp_enqueue_scripts', 'ksp_assets');
 
+function ksp_url($slug) { $p = get_page_by_path($slug); return $p ? get_permalink($p) : home_url('/' . $slug . '/'); }
 function ksp_img($f) { return esc_url(get_template_directory_uri() . '/assets/img/' . $f); }
 
 /* Customizer: social links, contact, hero text */
@@ -67,7 +67,8 @@ function ksp_activate() {
 	$home = wp_insert_post(['post_title'=>'Home','post_type'=>'page','post_status'=>'publish']);
 	$blog = wp_insert_post(['post_title'=>'Journal','post_name'=>'blog','post_type'=>'page','post_status'=>'publish']);
 	$about_body = '<h2>Strategic thinker, earth scientist and author</h2><p>K Siddhartha is a strategic thinker, geostrategist, knowledge and perception management consultant, thought-leadership trainer and advisor to several international and state governments. He is a distinguished earth scientist and educationist, mentor of 1600+ civil servants, film personalities, entrepreneurs and policy makers, and author of 50 books and 116 research articles.</p><p>As a mentor he has guided 1600+ students into the IAS, IFS, IPS, IRS and other civil services, with over 20 years of experience in mentoring for earth sciences. His books span cosmology, geology, meteorology, oceanography, environmental sciences, human geography, international relations and history.</p><p>As an international speaker he has addressed seminars in Frankfurt, London and Bucharest on palaeogeography, neocolonialism, branding India, hazard perception, advertisement trends and thought leadership. As an academician, he is pursuing research in the palaeogeographic reconstruction of the whole world.</p>';
-	$about = wp_insert_post(['post_title'=>'About','post_type'=>'page','post_status'=>'publish','post_content'=>$about_body]);
+	$about = wp_insert_post(['post_title'=>'About','post_type'=>'page','post_status'=>'publish','post_content'=>$about_body]); update_post_meta($about, '_wp_page_template', 'page-about.php');
+	$contact = wp_insert_post(['post_title'=>'Contact','post_type'=>'page','post_status'=>'publish']); update_post_meta($contact, '_wp_page_template', 'page-contact.php');
 	update_option('show_on_front', 'page');
 	update_option('page_on_front', $home);
 	update_option('page_for_posts', $blog);
@@ -78,9 +79,9 @@ function ksp_activate() {
 	$books = $mk('Books', 'page-books.php'); $mentor = $mk('Mentorship', 'page-mentorship.php'); $media = $mk('Media', 'page-media.php'); $mk('Videos', 'page-videos.php'); $mk('Photo Gallery', 'page-gallery.php'); $mk('Creative Arts', 'page-creative.php'); $mk('Projects', 'page-projects.php');
 	$menu = wp_create_nav_menu('Primary');
 	$add = fn($t, $id) => wp_update_nav_menu_item($menu, 0, ['menu-item-title'=>$t,'menu-item-object'=>'page','menu-item-object-id'=>$id,'menu-item-type'=>'post_type','menu-item-status'=>'publish']);
-	wp_update_nav_menu_item($menu, 0, ['menu-item-title'=>'About','menu-item-url'=>home_url('/') . '#about','menu-item-status'=>'publish']);
+	$add('About', $about);
 	$add('Books', $books); $add('Mentorship', $mentor); $add('Media', $media); $add('Journal', $blog);
-	wp_update_nav_menu_item($menu, 0, ['menu-item-title'=>'Invite as Advisor','menu-item-url'=>home_url('/#contact'),'menu-item-classes'=>'cta','menu-item-status'=>'publish']);
+	wp_update_nav_menu_item($menu, 0, ['menu-item-title'=>'Invite as Advisor','menu-item-object'=>'page','menu-item-object-id'=>$contact,'menu-item-type'=>'post_type','menu-item-classes'=>'cta','menu-item-status'=>'publish']);
 	$loc = get_theme_mod('nav_menu_locations', []); $loc['primary'] = $menu; set_theme_mod('nav_menu_locations', $loc);
 	update_option('ksp_seeded', 1);
 }
@@ -100,4 +101,31 @@ add_action('admin_post_ksp_contact', 'ksp_handle_contact');
 /* Blog: category filter, search only posts */
 add_action('pre_get_posts', function ($q) {
 	if (!is_admin() && $q->is_main_query() && $q->is_search()) $q->set('post_type', 'post');
+});
+
+
+/* Attach bundled, pre-optimised WebP featured images to imported posts (matched by post slug) */
+function ksp_attach_images() {
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	$dir = get_template_directory() . '/assets/img/posts/'; $up = wp_upload_dir(); $n = 0;
+	foreach (glob($dir . '*.webp') ?: [] as $file) {
+		$slug = basename($file, '.webp');
+		$q = get_posts(['name'=>$slug,'post_type'=>'post','post_status'=>'any','numberposts'=>1]);
+		if (!$q || has_post_thumbnail($q[0]->ID)) continue;
+		$dest = wp_unique_filename($up['path'], $slug . '.webp');
+		if (!wp_mkdir_p($up['path']) || !copy($file, $up['path'] . '/' . $dest)) continue;
+		$aid = wp_insert_attachment(['post_mime_type'=>'image/webp','post_title'=>$q[0]->post_title,'post_status'=>'inherit'], $up['path'] . '/' . $dest, $q[0]->ID);
+		if (is_wp_error($aid) || !$aid) continue;
+		update_post_meta($aid, '_wp_attachment_image_alt', $q[0]->post_title);
+		wp_update_attachment_metadata($aid, wp_generate_attachment_metadata($aid, $up['path'] . '/' . $dest));
+		set_post_thumbnail($q[0]->ID, $aid); $n++;
+	}
+	return $n;
+}
+add_action('admin_menu', function () {
+	add_management_page('Attach article images', 'Attach article images', 'manage_options', 'ksp-images', function () {
+		echo '<div class="wrap"><h1>Attach article images</h1>';
+		if (isset($_POST['ksp_run']) && check_admin_referer('ksp_images')) echo '<div class="notice notice-success"><p>Attached optimised WebP images to ' . (int) ksp_attach_images() . ' articles.</p></div>';
+		echo '<p>After importing the articles, click below to give each one its optimised WebP featured image (about 30 KB each).</p><form method="post">'; wp_nonce_field('ksp_images'); echo '<p><button class="button button-primary" name="ksp_run" value="1">Attach images now</button></p></form></div>';
+	});
 });

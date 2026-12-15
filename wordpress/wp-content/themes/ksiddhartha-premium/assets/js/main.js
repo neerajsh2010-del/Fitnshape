@@ -51,3 +51,6 @@ document.addEventListener('click',function(e){
 	lb.addEventListener('click',function(e){if(e.target===lb)close()});
 	document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
 })();
+
+/* about tabs */
+(function(){var t=document.getElementById('tabs');if(!t)return;var b=t.querySelectorAll('.tab'),p=t.querySelectorAll('.panel');b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y){y.classList.toggle('on',y===x)});p.forEach(function(q){q.classList.toggle('on',q.dataset.p===x.dataset.t)})})})})();

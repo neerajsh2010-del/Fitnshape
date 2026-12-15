@@ -9,18 +9,25 @@ Theme folder: `wp-content/themes/ksiddhartha-premium` — or upload the ready-ma
 4. Add blog posts under Posts → Add New (featured image + category recommended). The Journal page shows a featured post, category chips, search, pagination; single posts have reading progress, share buttons, author box, related posts and comments.
 
 ## Import the 50 existing articles
-Tools → Import → WordPress (install the importer), choose `import/ksiddhartha-posts.xml`, map the author, and **tick "Download and import file attachments"** so featured images are copied into your Media Library (they are converted to WebP automatically). Articles are sorted into 5 clean categories. To rebuild the file from the live site: `python3 tools/build_import.py posts.json out.xml`.
+1. Tools → Import → WordPress (install the importer), choose `import/ksiddhartha-posts.xml`, map the author.
+2. Then go to **Tools → Attach article images** and click the button. This gives each article its optimised **WebP** featured image (about 36 KB each) from files bundled in the theme, so nothing is downloaded from the old site and no large JPEGs are imported. (You can also tick "Download and import file attachments" while importing, but the one-click tool is lighter and faster.)
+Articles are sorted into 5 categories. To rebuild the file: `python3 tools/build_import.py posts.json out.xml`.
 
-## SEO and performance (built in, no plugin needed)
-- Unique `<title>`, meta description (editable per post/page in the "SEO description" box), canonical URLs, Open Graph and Twitter cards.
-- JSON-LD structured data: Person, WebSite (with search), Article and BreadcrumbList on posts.
-- Sitemap at `/wp-sitemap.xml` (WordPress core) advertised in robots.txt; search, 404 and paginated pages are `noindex`.
-- Images: all theme images are WebP with width/height, lazy-loading and descriptive alt text; hero is preloaded; uploads are auto-converted to WebP.
-- Accessible: skip link, landmarks, visible focus, AA contrast, 44px tap targets, reduced-motion support.
-- Measured with Lighthouse on a real WordPress 6.9 install (local): Performance 98–100, Accessibility 98–100, Best Practices 100, SEO 100 (mobile and desktop). No horizontal overflow from 320px to 1920px.
+## SEO (built in, no plugin needed)
+- Per-page titles and descriptions tuned for search (home, About, Books, Media, Mentorship, Projects, Videos, Gallery, Contact, Journal); per-post description box; canonical URLs; Open Graph and Twitter cards; rel prev/next on archives.
+- Structured data (JSON-LD): Person, WebSite with search, FAQPage (homepage), Book list (Books page), AboutPage, ContactPage, Blog, Article and BreadcrumbList. Visible breadcrumbs on every inner page.
+- Homepage FAQ with 5 real questions for rich-result eligibility. Hindi book titles are marked `lang="hi"`.
+- XML sitemap at `/wp-sitemap.xml` (WordPress core, advertised in robots.txt); search, 404 and paginated pages are `noindex`.
+- If you later install Yoast, Rank Math, All in One SEO or SEOPress, the theme automatically switches off its own meta tags and schema to avoid duplicates.
+- After launch: add the site in Google Search Console and Bing Webmaster Tools, submit the sitemap, and set the Site Address to https.
+
+## Plugins and scripts audit
+- **Plugins required: none.** Delete the unused default plugins (Hello Dolly, Akismet if not needed). Recommended: one cache plugin (e.g. LiteSpeed Cache or WP Super Cache) and an SMTP plugin (e.g. WP Mail SMTP) so contact-form email is delivered.
+- **Scripts loaded on every page: one** (`main.js`, deferred, 3 KB) plus a one-line inline flag. No jQuery, no third-party scripts, **no external requests** (fonts are self-hosted WOFF2). YouTube is loaded only when a visitor clicks play, using the privacy-enhanced domain.
+- **Images:** all WebP (theme images and article images); lazy-loaded with width/height set; uploads you add later are converted to WebP automatically.
 
 ## Extra pages
-Activation also creates **Videos** (186 YouTube videos from the old site, loaded only on click via privacy-enhanced embeds) and **Photo Gallery** (23 photos, keyboard-friendly lightbox). Both are linked from the Media page. Video titles could not be fetched from YouTube in my environment, so thumbnails carry generic labels; rename in `data/videos.json` if wanted.
+Activation also creates **About**, **Contact**, **Videos** (186 YouTube videos from the old site, loaded only on click via privacy-enhanced embeds) and **Photo Gallery** (23 photos, keyboard-friendly lightbox). Both are linked from the Media page. Video titles could not be fetched from YouTube in my environment, so thumbnails carry generic labels; rename in `data/videos.json` if wanted.
 
 ## Content source
 Copy, quotes, book covers and social links come from https://www.ksiddhartha.com/. Books (41 titles) are bundled in `data/books.json` with optimised covers.

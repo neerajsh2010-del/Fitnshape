@@ -3,7 +3,7 @@
 get_header();
 $groups = json_decode(file_get_contents(get_template_directory() . '/data/videos.json'), true) ?: [];
 ?>
-<div class="page-hero"><div class="wrap"><span class="eyebrow">Watch</span><h1>Videos</h1><p>Lectures, television discussions, testimonials and civil services guidance sessions.</p></div></div>
+<div class="page-hero"><div class="wrap"><?php ksp_crumbs(); ?><span class="eyebrow">Watch</span><h1>Videos</h1><p>Lectures, television discussions, testimonials and civil services guidance sessions.</p></div></div>
 <section class="s"><div class="wrap">
 <?php foreach ($groups as $gi => $g): $per = 9; ?>
 	<div class="vgroup" style="margin-bottom:70px">

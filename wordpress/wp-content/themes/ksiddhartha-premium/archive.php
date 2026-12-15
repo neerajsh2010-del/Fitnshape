@@ -1,5 +1,5 @@
 <?php get_header(); $cur = get_queried_object_id(); ?>
-<div class="page-hero"><div class="wrap"><span class="eyebrow">Archive</span><h1><?php the_archive_title(); ?></h1></div></div>
+<div class="page-hero"><div class="wrap"><?php ksp_crumbs(); ?><span class="eyebrow">Archive</span><h1><?php the_archive_title(); ?></h1></div></div>
 <section class="s"><div class="wrap">
 	<div class="filters">
 		<div class="chips">
@@ -11,7 +11,7 @@
 	<?php if (have_posts()) :
 		if (!is_paged()) { the_post(); ?>
 		<article <?php post_class('card feat post-card rv'); ?>>
-			<a class="thumb" href="<?php the_permalink(); ?>"><?php if (has_post_thumbnail()) the_post_thumbnail('large'); ?></a>
+			<a class="thumb" href="<?php the_permalink(); ?>"><?php if (has_post_thumbnail()) the_post_thumbnail('large'); else echo '<span class="ph" aria-hidden="true"><b>KS</b><i>Journal</i></span>'; ?></a>
 			<div class="pad"><span class="cat">Featured</span><h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
 			<p style="color:var(--muted)"><?php echo esc_html(wp_trim_words(get_the_excerpt(), 38)); ?></p>
 			<div class="meta"><span><?php echo get_the_date(); ?></span><span><?php echo ksp_reading_time(); ?> min read</span></div>

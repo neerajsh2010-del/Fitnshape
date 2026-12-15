@@ -2,11 +2,44 @@
 /* SEO: meta, Open Graph, Twitter cards, canonical, JSON-LD, robots, performance hints. No plugin required. */
 if (!defined('ABSPATH')) exit;
 
+/* If a dedicated SEO plugin is active, let it own meta tags and schema to avoid duplicates */
+function ksp_seo_plugin_active() { return defined('WPSEO_VERSION') || defined('RANK_MATH_VERSION') || defined('AIOSEO_VERSION') || defined('SEOPRESS_VERSION'); }
+
+/* Per-template SEO titles and descriptions */
+function ksp_template_seo() {
+	$t = is_page() ? get_page_template_slug() : '';
+	if (is_home() && !is_front_page()) $t = 'journal';
+	$m = [
+	 'page-about.php'=>['About K Siddhartha – Earth Scientist & Author','Biography of K Siddhartha: strategic thinker, earth scientist and author of 50 books. Mentor of 1600+ civil servants and speaker in Frankfurt, London and Bucharest.'],
+	 'page-books.php'=>['Books by K Siddhartha – Geography, Geopolitics & UPSC','Browse 41 books by K Siddhartha on geography, geopolitics, environment, disaster management and civil services preparation, in English and Hindi.'],
+	 'page-media.php'=>['K Siddhartha in the Media – TV & Press','TV appearances and published articles by K Siddhartha across Aaj Tak, Doordarshan, India Today, Sansad TV, The Tribune, Firstpost and more.'],
+	 'page-mentorship.php'=>['UPSC Civil Services Mentor – K Siddhartha','Geography, International Relations, Prelims, Mains and Essay strategy from K Siddhartha, mentor of 1600+ IAS, IFS, IPS and IRS officers.'],
+	 'page-projects.php'=>['Projects – Knowledge Mapping & Career Security','Long-term initiatives by K Siddhartha: Knowledge Mapping of the World and the Career Security Programme for colleges and universities.'],
+	 'page-videos.php'=>['Videos – Lectures, TV Discussions & Testimonials','Watch lectures, television discussions, testimonials and civil services guidance sessions by K Siddhartha.'],
+	 'page-gallery.php'=>['Photo Gallery – K Siddhartha with Dignitaries','Photographs of K Siddhartha with dignitaries, diplomats, students and institutions around the world.'],
+	 'page-creative.php'=>['Creative Arts by K Siddhartha','Artworks and creative expression by K Siddhartha, earth scientist, strategist and author.'],
+	 'page-contact.php'=>['Contact K Siddhartha – Invite as Advisor or Speaker','Invite K Siddhartha as advisor, keynote speaker or mentor for policy, geopolitics, education and thought-leadership engagements.'],
+	 'journal'=>['Journal – Geopolitics, Earth Science & India','Essays and analysis by K Siddhartha on geopolitics, earth science, governance, technology and the future of India.'],
+	];
+	return $m[$t] ?? null;
+}
+
+function ksp_faq() {
+	return [
+	 ['Who is K Siddhartha?','K Siddhartha is a strategic thinker, geostrategist, earth scientist and knowledge and perception management consultant. He advises international and state governments, has mentored 1600+ civil servants and is the author of 50 books and 116 research articles.'],
+	 ['What books has K Siddhartha written?','He has written 50 books on geography, geology, meteorology, oceanography, environment, human geography, international relations and history, including Geopolitics: Decoding Intents, Lies, Narratives and Futures, Managing Himalayan Disasters, Nation, State, Territory and Geopolitics and Goa – Shaping India\'s New Brand.'],
+	 ['Does K Siddhartha mentor UPSC civil services aspirants?','Yes. He has over 20 years of experience and has guided 1600+ students into the IAS, IFS, IPS, IRS and other civil services, with strategy for Prelims, Mains and Essay and coaching in Geography and International Relations.'],
+	 ['Where has K Siddhartha spoken internationally?','He has lectured at seminars in Frankfurt, London and Bucharest, and in 2019 delivered a speech at the Geneva chapter of Crans Montana on the branding of Africa.'],
+	 ['How can I invite K Siddhartha as a speaker or advisor?','Use the contact form on this website to describe your event or requirement. His talks on international affairs, geopolitics, education, environment and brand management are customised to each audience.'],
+	];
+}
+
 function ksp_site_desc() {
 	return 'K Siddhartha — strategic thinker, geostrategist, earth scientist and author of 50 books. Advisor to governments and mentor of 1600+ civil servants.';
 }
 function ksp_meta_desc() {
 	$d = '';
+	if (($tm = ksp_template_seo())) return $tm[1];
 	if (is_singular()) {
 		$d = get_post_meta(get_the_ID(), '_ksp_desc', true) ?: (has_excerpt() ? get_the_excerpt() : wp_trim_words(wp_strip_all_tags(strip_shortcodes(get_post_field('post_content')), true), 30, '…'));
 	} elseif (is_category() || is_tag()) { $d = wp_strip_all_tags(term_description()); }
@@ -21,11 +54,14 @@ function ksp_og_image() {
 
 add_filter('document_title_separator', fn() => '|');
 add_filter('document_title_parts', function ($p) {
-	if (is_front_page()) { $p['title'] = 'K Siddhartha – Strategic Thinker, Geostrategist & Author'; unset($p['tagline']); }
+	if (($tm = ksp_template_seo())) { $p['title'] = $tm[0]; }
+	if (is_singular('post') && !empty($p['title']) && mb_strlen($p['title']) > 52) { $t = mb_substr($p['title'], 0, 52); $p['title'] = rtrim(mb_substr($t, 0, (int) mb_strrpos($t, ' ')) ?: $t, ' |–-,') . '…'; }
+	if (is_front_page()) { $p['title'] = 'K Siddhartha – Geopolitics Expert, Earth Scientist & Author'; unset($p['tagline'], $p['site']); }
 	return $p;
 });
 
 add_action('wp_head', function () {
+	if (ksp_seo_plugin_active()) return;
 	$desc = esc_attr(ksp_meta_desc()); $img = esc_url(ksp_og_image());
 	$url = is_singular() ? get_permalink() : (is_front_page() ? home_url('/') : (is_home() ? get_permalink(get_option('page_for_posts')) : (is_category() ? get_category_link(get_queried_object_id()) : '')));
 	$title = wp_get_document_title();
@@ -40,12 +76,13 @@ add_action('wp_head', function () {
 	if (is_search() || is_404() || is_paged()) echo '<meta name="robots" content="noindex,follow">';
 	else echo '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">';
 	if (!has_site_icon()) { $b = get_template_directory_uri() . '/assets/img/'; echo '<link rel="icon" href="' . esc_url($b . 'favicon.ico') . '" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="' . esc_url($b . 'icon-192.png') . '"><link rel="apple-touch-icon" href="' . esc_url($b . 'icon-180.png') . '">' . "\n"; }
-	echo '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
+	$fb = get_template_directory_uri() . '/assets/fonts/'; echo '<link rel="preload" href="' . esc_url($fb . 'Inter.woff2') . '" as="font" type="font/woff2" crossorigin><link rel="preload" href="' . esc_url($fb . 'Playfair.woff2') . '" as="font" type="font/woff2" crossorigin>' . "\n";
 	if (is_front_page()) echo '<link rel="preload" as="image" type="image/webp" href="' . esc_url(get_template_directory_uri() . '/assets/img/hero-310.webp') . '" fetchpriority="high">' . "\n";
 }, 1);
 
 /* JSON-LD structured data */
 add_action('wp_head', function () {
+	if (ksp_seo_plugin_active()) return;
 	$home = home_url('/'); $sameAs = array_values(array_filter(array_map(fn($k) => get_theme_mod($k), ['ksp_twitter','ksp_facebook','ksp_instagram','ksp_linkedin','ksp_youtube'])));
 	$person = ['@type'=>'Person','@id'=>$home . '#person','name'=>'K Siddhartha','url'=>$home,'image'=>get_template_directory_uri() . '/assets/img/hero-310.webp',
 		'jobTitle'=>'Strategic Thinker, Geostrategist, Earth Scientist and Author','description'=>ksp_site_desc(),'sameAs'=>$sameAs,
@@ -60,11 +97,23 @@ add_action('wp_head', function () {
 			['@type'=>'ListItem','position'=>2,'name'=>'Journal','item'=>get_permalink(get_option('page_for_posts')) ?: $home],
 			['@type'=>'ListItem','position'=>3,'name'=>get_the_title(),'item'=>get_permalink()]]];
 	}
+	$crumbs = ksp_crumb_items();
+	if (count($crumbs) > 1 && !is_singular('post')) { $li = []; foreach ($crumbs as $i => $c) $li[] = ['@type'=>'ListItem','position'=>$i + 1,'name'=>$c[0],'item'=>$c[1]]; $graph[] = ['@type'=>'BreadcrumbList','itemListElement'=>$li]; }
+	$t = is_page() ? get_page_template_slug() : '';
+	if ($t === 'page-about.php') $graph[] = ['@type'=>'AboutPage','url'=>get_permalink(),'name'=>'About K Siddhartha','about'=>['@id'=>$home . '#person']];
+	if ($t === 'page-contact.php') $graph[] = ['@type'=>'ContactPage','url'=>get_permalink(),'name'=>'Contact K Siddhartha'];
+	if (is_home() && !is_front_page()) $graph[] = ['@type'=>'Blog','url'=>get_permalink(get_option('page_for_posts')),'name'=>'K Siddhartha Journal','publisher'=>['@id'=>$home . '#person']];
+	if ($t === 'page-books.php') {
+		$bk = json_decode(@file_get_contents(get_template_directory() . '/data/books.json'), true) ?: []; $it = [];
+		foreach ($bk as $i => $b) $it[] = ['@type'=>'ListItem','position'=>$i + 1,'item'=>['@type'=>'Book','name'=>$b['title'],'author'=>['@id'=>$home . '#person'],'url'=>$b['link'],'image'=>get_template_directory_uri() . '/assets/img/books/' . $b['img'],'genre'=>$b['cat'],'inLanguage'=>preg_match('/\p{Devanagari}/u', $b['title']) ? 'hi' : 'en']];
+		$graph[] = ['@type'=>'ItemList','name'=>'Books by K Siddhartha','numberOfItems'=>count($it),'itemListElement'=>$it];
+	}
+	if (is_front_page()) { $q = []; foreach (ksp_faq() as $f) $q[] = ['@type'=>'Question','name'=>$f[0],'acceptedAnswer'=>['@type'=>'Answer','text'=>$f[1]]]; $graph[] = ['@type'=>'FAQPage','mainEntity'=>$q]; }
 	echo '<script type="application/ld+json">' . wp_json_encode(['@context'=>'https://schema.org','@graph'=>$graph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
 }, 2);
 
 /* robots.txt additions + core sitemap is enabled by WordPress (/wp-sitemap.xml) */
-add_filter('robots_txt', function ($o) { return $o . "\nSitemap: " . home_url('/wp-sitemap.xml') . "\n"; });
+/* (WordPress core already appends the Sitemap line to robots.txt) */
 
 /* Per-post meta description box */
 add_action('add_meta_boxes', function () {
@@ -100,3 +149,34 @@ add_filter('the_content', function ($c) {
 add_filter('image_editor_output_format', function ($m) { $m['image/jpeg'] = 'image/webp'; $m['image/png'] = 'image/webp'; return $m; });
 add_filter('wp_editor_set_quality', fn($q, $mime) => 80, 10, 2);
 add_filter('wp_get_attachment_image_attributes', function ($a) { if (is_singular('post') && !empty($a['class']) && strpos($a['class'], 'wp-post-image') !== false && !did_action('ksp_lcp')) { do_action('ksp_lcp'); $a['loading'] = 'eager'; $a['fetchpriority'] = 'high'; } return $a; }, 20);
+
+
+/* Breadcrumbs (visible + used by schema) */
+function ksp_crumb_items() {
+	$home = home_url('/'); $c = [['Home', $home]];
+	$blog = get_option('page_for_posts') ? get_permalink(get_option('page_for_posts')) : home_url('/blog/');
+	if (is_front_page()) return $c;
+	if (is_singular('post')) { $c[] = ['Journal', $blog]; $c[] = [get_the_title(), get_permalink()]; }
+	elseif (is_home()) $c[] = ['Journal', $blog];
+	elseif (is_category() || is_tag()) { $c[] = ['Journal', $blog]; $c[] = [single_term_title('', false), '']; }
+	elseif (is_page()) $c[] = [get_the_title(), get_permalink()];
+	elseif (is_search()) $c[] = ['Search', ''];
+	return $c;
+}
+function ksp_crumbs() {
+	$c = ksp_crumb_items(); if (count($c) < 2) return;
+	echo '<nav class="crumbs" aria-label="Breadcrumb"><ol>';
+	foreach ($c as $i => $x) echo '<li>' . ($i < count($c) - 1 && $x[1] ? '<a href="' . esc_url($x[1]) . '">' . esc_html($x[0]) . '</a>' : '<span aria-current="page">' . esc_html($x[0]) . '</span>') . '</li>';
+	echo '</ol></nav>';
+}
+
+/* rel=prev/next on paginated archives */
+add_action('wp_head', function () {
+	if (ksp_seo_plugin_active() || !(is_home() || is_archive())) return;
+	global $paged; $p = max(1, (int) $paged);
+	if ($p > 1) echo '<link rel="prev" href="' . esc_url(get_pagenum_link($p - 1)) . '">';
+	if ($p < $GLOBALS['wp_query']->max_num_pages) echo '<link rel="next" href="' . esc_url(get_pagenum_link($p + 1)) . '">';
+}, 3);
+
+/* Mark Devanagari text with lang="hi" for search engines and screen readers */
+function ksp_lang($s) { return preg_match('/\p{Devanagari}/u', $s) ? ' lang="hi"' : ''; }

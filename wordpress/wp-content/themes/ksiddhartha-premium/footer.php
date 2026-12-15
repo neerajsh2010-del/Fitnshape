@@ -11,7 +11,7 @@
 			</div>
 		</div>
 		<div><p class="fh">Explore</p>
-			<?php wp_nav_menu(['theme_location'=>'footer','container'=>false,'fallback_cb'=>function(){ echo '<ul><li><a href="'.esc_url(home_url('/#about')).'">About</a></li><li><a href="'.esc_url(home_url('/#books')).'">Books</a></li><li><a href="'.esc_url(home_url('/#philosophy')).'">Philosophy</a></li><li><a href="'.esc_url(home_url('/projects/')).'">Projects</a></li><li><a href="'.esc_url(home_url('/videos/')).'">Videos</a></li><li><a href="'.esc_url(get_permalink(get_option('page_for_posts')) ?: home_url('/blog/')).'">Journal</a></li></ul>'; }]); ?>
+			<?php wp_nav_menu(['theme_location'=>'footer','container'=>false,'fallback_cb'=>function(){ echo '<ul><li><a href="'.esc_url(home_url('/#about')).'">About</a></li><li><a href="'.esc_url(home_url('/#books')).'">Books</a></li><li><a href="'.esc_url(home_url('/#philosophy')).'">Philosophy</a></li><li><a href="'.esc_url(ksp_url('projects')).'">Projects</a></li><li><a href="'.esc_url(ksp_url('videos')).'">Videos</a></li><li><a href="'.esc_url(get_permalink(get_option('page_for_posts')) ?: home_url('/blog/')).'">Journal</a></li></ul>'; }]); ?>
 		</div>
 		<div><p class="fh">Expertise</p>
 			<ul><li>Geopolitics</li><li>Earth Sciences</li><li>Civil Services Mentoring</li><li>Policy Advisory</li></ul>
@@ -26,6 +26,7 @@
 	<div class="copy"><span>© <?php echo date('Y'); ?> K Siddhartha. All rights reserved.</span><span>Author of 50 Books</span></div>
 </div>
 </footer>
+<a class="sticky-cta" href="<?php echo esc_url(ksp_url('contact')); ?>">Invite as Advisor →</a>
 <button class="totop" id="toTop" aria-label="Back to top">↑</button>
 <?php wp_footer(); ?>
 </body></html>

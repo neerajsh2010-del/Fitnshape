@@ -1,6 +1,6 @@
 <article <?php post_class('card post-card rv'); ?>>
 	<a class="thumb" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>">
-		<?php if (has_post_thumbnail()) the_post_thumbnail('ksp-card', ['loading'=>'lazy','alt'=>the_title_attribute(['echo'=>false])]); ?>
+		<?php if (has_post_thumbnail()) the_post_thumbnail('ksp-card', ['loading'=>'lazy','alt'=>the_title_attribute(['echo'=>false])]); else echo '<span class="ph" aria-hidden="true"><b>KS</b><i>' . esc_html(($cc = get_the_category()) ? $cc[0]->name : 'Journal') . '</i></span>'; ?>
 	</a>
 	<div class="pad">
 		<?php $c = get_the_category(); if ($c) echo '<span class="cat">' . esc_html($c[0]->name) . '</span>'; ?>

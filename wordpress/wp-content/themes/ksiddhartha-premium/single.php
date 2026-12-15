@@ -1,7 +1,7 @@
 <?php get_header(); while (have_posts()) : the_post(); $c = get_the_category(); ?>
 <article>
 	<header class="single-head">
-		<nav class="crumbs" aria-label="Breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a> › <a href="<?php echo esc_url(get_permalink(get_option('page_for_posts')) ?: home_url('/blog/')); ?>">Journal</a></nav>
+		<?php ksp_crumbs(); ?>
 		<?php if ($c) echo '<a class="cat" href="'.esc_url(get_category_link($c[0])).'">'.esc_html($c[0]->name).'</a>'; ?>
 		<h1 style="margin-top:12px"><?php the_title(); ?></h1>
 		<div class="meta"><span>By <?php the_author(); ?></span><span><?php echo get_the_date(); ?></span><span><?php echo ksp_reading_time(); ?> min read</span></div>
