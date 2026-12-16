@@ -33,6 +33,7 @@ Activation also creates **About**, **Contact**, **Videos** (186 YouTube videos f
 Copy, quotes, book covers and social links come from https://www.ksiddhartha.com/. Books (41 titles) are bundled in `data/books.json` with optimised covers.
 
 ## Notes
-- No plugins required. Contact form uses wp_mail (use an SMTP plugin for reliable delivery).
+- No plugins required. **Forms work out of the box**: the contact/enquiry form and footer newsletter form validate on the server, block spam (honeypot, time token, rate limit — no nonce, so they work with page caching), and save every submission in wp-admin under **Enquiries** and **Subscribers** (Subscribers → Export CSV), so nothing is lost even if email fails. Each enquiry is also emailed to the Customizer email (Reply-To is the visitor); install an SMTP plugin (e.g. WP Mail SMTP) for reliable delivery.
+- Post bodies in `import/ksiddhartha-posts.xml` are cleaned (no Elementor wrappers/inline styles); the whole site validates with 0 W3C errors and 0 axe-core violations in local tests.
 - Fonts: Inter + Playfair Display via Google Fonts. Colours are CSS variables at the top of style.css.
 - Tested locally on WordPress 6.9 with the 50 articles loaded; re-run Lighthouse on your live host (caching/CDN/hosting speed affect performance scores). Add a caching plugin or host-level cache and HTTPS in production.

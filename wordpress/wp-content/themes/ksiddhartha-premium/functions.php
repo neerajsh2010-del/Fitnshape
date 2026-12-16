@@ -87,16 +87,7 @@ function ksp_activate() {
 }
 add_action('after_switch_theme', 'ksp_activate');
 
-/* Contact form (no plugin needed) */
-function ksp_handle_contact() {
-	if (!isset($_POST['ksp_nonce']) || !wp_verify_nonce($_POST['ksp_nonce'], 'ksp_contact') || !empty($_POST['website'])) wp_die('Invalid request');
-	$name = sanitize_text_field($_POST['name'] ?? ''); $email = sanitize_email($_POST['email'] ?? ''); $msg = sanitize_textarea_field($_POST['message'] ?? '');
-	$to = get_theme_mod('ksp_email') ?: get_option('admin_email');
-	$ok = $name && is_email($email) && $msg && wp_mail($to, "New enquiry from $name", $msg . "\n\n$name <$email>", ['Reply-To: ' . $email]);
-	wp_safe_redirect(add_query_arg('sent', $ok ? '1' : '0', wp_get_referer() ?: home_url('/')) . '#contact'); exit;
-}
-add_action('admin_post_nopriv_ksp_contact', 'ksp_handle_contact');
-add_action('admin_post_ksp_contact', 'ksp_handle_contact');
+require_once get_template_directory() . '/inc/forms.php';
 
 /* Blog: category filter, search only posts */
 add_action('pre_get_posts', function ($q) {

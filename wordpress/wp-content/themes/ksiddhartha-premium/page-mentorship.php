@@ -10,7 +10,7 @@ $items = [
 ?>
 <div class="page-hero"><div class="wrap"><?php ksp_crumbs(); ?><span class="eyebrow">Guidance, Counselling &amp; Strategy</span><h1>Mentor for Civil Services</h1><p>Over 20 years of mentoring — 1600+ aspirants guided into the IAS, IFS, IPS, IRS and other services.</p></div></div>
 <section class="s"><div class="wrap">
-	<div class="grid g4"><?php foreach ($items as $i) echo '<div class="card service rv"><h3>' . esc_html($i[0]) . '</h3><p style="margin:0;color:var(--muted)">' . esc_html($i[1]) . '</p></div>'; ?></div>
+	<div class="grid g4"><?php foreach ($items as $i) echo '<div class="card service rv"><h2 class="h3">' . esc_html($i[0]) . '</h2><p style="margin:0;color:var(--muted)">' . esc_html($i[1]) . '</p></div>'; ?></div>
 	<div class="cta-band rv" style="margin-top:60px"><h2>Learn with Ensemble IAS</h2><p>Classes, courses and test series run through the Ensemble IAS academy.</p><a class="btn dark" href="https://www.ensembleias.com" target="_blank" rel="noopener">Visit ensembleias.com</a></div>
 </div></section>
 <?php get_footer();

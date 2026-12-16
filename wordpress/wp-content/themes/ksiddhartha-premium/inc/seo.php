@@ -142,13 +142,13 @@ add_filter('wp_get_attachment_image_attributes', function ($a, $att) {
 	$a['decoding'] = 'async'; return $a;
 }, 10, 2);
 add_filter('the_content', function ($c) {
-	return preg_replace_callback('/<img\b(?![^>]*\bloading=)([^>]*)>/i', fn($m) => '<img loading="lazy" decoding="async"' . $m[1] . '>', $c);
+	return preg_replace_callback('/<img\b(?![^>]*\bloading=)([^>]*)>/i', fn($m) => '<img loading="lazy"' . (stripos($m[1], 'decoding=') === false ? ' decoding="async"' : '') . $m[1] . '>', $c);
 }, 20);
 
 /* Image optimisation on upload: convert JPEG/PNG to WebP (when the server supports it) and compress */
 add_filter('image_editor_output_format', function ($m) { $m['image/jpeg'] = 'image/webp'; $m['image/png'] = 'image/webp'; return $m; });
 add_filter('wp_editor_set_quality', fn($q, $mime) => 80, 10, 2);
-add_filter('wp_get_attachment_image_attributes', function ($a) { if (is_singular('post') && !empty($a['class']) && strpos($a['class'], 'wp-post-image') !== false && !did_action('ksp_lcp')) { do_action('ksp_lcp'); $a['loading'] = 'eager'; $a['fetchpriority'] = 'high'; } return $a; }, 20);
+add_filter('wp_get_attachment_image_attributes', function ($a) { if (is_singular('post') && !empty($a['class']) && strpos($a['class'], 'wp-post-image') !== false && !did_action('ksp_lcp')) { do_action('ksp_lcp'); $a['loading'] = 'eager'; $a['fetchpriority'] = 'high'; if (!empty($a['sizes'])) $a['sizes'] = preg_replace('/^auto,\s*/', '', $a['sizes']); } return $a; }, 20);
 
 
 /* Breadcrumbs (visible + used by schema) */

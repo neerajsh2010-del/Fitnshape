@@ -54,3 +54,7 @@ document.addEventListener('click',function(e){
 
 /* about tabs */
 (function(){var t=document.getElementById('tabs');if(!t)return;var b=t.querySelectorAll('.tab'),p=t.querySelectorAll('.panel');b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y){y.classList.toggle('on',y===x)});p.forEach(function(q){q.classList.toggle('on',q.dataset.p===x.dataset.t)})})})})();
+
+/* forms: prevent double submit */
+document.addEventListener('submit',function(e){var f=e.target;if(f.matches&&f.matches('form[action*="admin-post"]')){var b=f.querySelector('button[type=submit]');if(b){b.disabled=true;b.dataset.l=b.textContent;b.textContent='Sending…'}}});
+addEventListener('pageshow',function(e){if(e.persisted)document.querySelectorAll('form button[disabled]').forEach(function(b){b.disabled=false;if(b.dataset.l)b.textContent=b.dataset.l})});

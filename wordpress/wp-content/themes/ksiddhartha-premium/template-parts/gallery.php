@@ -8,4 +8,4 @@
 	<?php endforeach; ?>
 	</div>
 </div></section>
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer"><button class="lbx" type="button" aria-label="Close">×</button><button class="lbp" type="button" aria-label="Previous">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="lbn" type="button" aria-label="Next">›</button></div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer"><button class="lbx" type="button" aria-label="Close">×</button><button class="lbp" type="button" aria-label="Previous">‹</button><figure><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><figcaption></figcaption></figure><button class="lbn" type="button" aria-label="Next">›</button></div>

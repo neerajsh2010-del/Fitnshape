@@ -4,7 +4,7 @@
 	</a>
 	<div class="pad">
 		<?php $c = get_the_category(); if ($c) echo '<span class="cat">' . esc_html($c[0]->name) . '</span>'; ?>
-		<h3 style="margin:0"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+		<h2 class="h3" style="margin:0"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
 		<p style="margin:0;color:var(--muted);font-size:.95rem"><?php echo esc_html(wp_trim_words(get_the_excerpt(), 24)); ?></p>
 		<div class="meta" style="margin-top:auto"><span><?php echo get_the_date(); ?></span><span><?php echo ksp_reading_time(); ?> min read</span></div>
 	</div>

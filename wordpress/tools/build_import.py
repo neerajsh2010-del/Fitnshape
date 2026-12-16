@@ -27,11 +27,44 @@ out = ['<?xml version="1.0" encoding="UTF-8"?>',
  '<wp:author><wp:author_id>1</wp:author_id><wp:author_login>%s</wp:author_login><wp:author_email>admin@example.com</wp:author_email><wp:author_display_name>%s</wp:author_display_name></wp:author>' % (cd('ksiddhartha'), cd('K Siddhartha'))]
 for k, (n, _) in CATS.items():
     out.append('<wp:category><wp:category_nicename>%s</wp:category_nicename><wp:category_parent></wp:category_parent><wp:cat_name>%s</wp:cat_name></wp:category>' % (cd(k), cd(n)))
+def clean(b):
+    """Tidy imported body markup so it validates: drop Elementor/inline cruft, fix p/span nesting, heading order, bad imgs."""
+    b = re.sub(r'<style\b.*?</style>', '', b, flags=re.S)
+    b = re.sub(r'</?span\b[^>]*>', '', b)                       # inline-styled spans only carried foreign CSS vars
+    b = re.sub(r'\sstyle="[^"]*"', '', b)
+    b = re.sub(r'<img\b(?![^>]*\ssrc=)[^>]*>', '', b)          # img without src
+    def dedupe(m):
+        seen, out = set(), []
+        for a in re.findall(r'\s[\w-]+(?:="[^"]*")?', m.group(0)[4:-1]):
+            k = a.split('=')[0].strip()
+            if k not in seen: seen.add(k); out.append(a)
+        return '<img' + ''.join(out) + '>'
+    b = re.sub(r'<img\b[^>]*>', dedupe, b)
+    b = re.sub(r'(<img\b[^>]*?)\ssizes="auto[^"]*"', r'\1', b)
+    b = re.sub(r'</?div\b[^>]*>', '', b)                        # Elementor wrapper divs (cause stray </p> after wpautop)
+    b = re.sub(r'(<img\b[^>]*?)\s(?:decoding|loading|sizes|fetchpriority)="[^"]*"', r'\1', b)
+    b = re.sub(r'(<img\b[^>]*?)\s(?:decoding|loading|sizes|fetchpriority)="[^"]*"', r'\1', b)
+    b = re.sub(r'<img\b(?=[^>]*\ssrcset=)([^>]*?)>', r'<img sizes="(max-width: 740px) 100vw, 740px"\1>', b)
+    b = re.sub(r'<p>\s*</p>', '', b)
+    # heading levels: article h1 is the title, so body headings become h2 (h3 stays only after an h2)
+    b = re.sub(r'<(/?)h[3-6]\b', r'<\1h2', b)
+    # balance paragraphs: remove </p> that has no open <p>
+    out, depth = [], 0
+    for t in re.split(r'(</?p\b[^>]*>)', b):
+        if re.match(r'<p\b', t):
+            if depth: out.append('</p>')
+            depth = 1
+        elif t == '</p>':
+            if depth == 0: continue
+            depth = 0
+        out.append(t)
+    return ''.join(out) + '</p>' * depth
+
 pid = 1000
 for p in posts:
     pid += 1; att = pid + 5000
     title = html.unescape(p['title']['rendered'])
-    body = p['content']['rendered']
+    body = clean(p['content']['rendered'])
     ex = re.sub(r'<[^>]+>', '', html.unescape(p['excerpt']['rendered'])).strip()
     cat = pick(title + ' ' + re.sub(r'<[^>]+>', ' ', body))
     img = (p.get('_embedded', {}).get('wp:featuredmedia') or [{}])[0].get('source_url')

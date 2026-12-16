@@ -113,18 +113,17 @@ $services = [
 	<div class="faq rv"><?php foreach (ksp_faq() as $q) echo '<details><summary>' . esc_html($q[0]) . '</summary><p>' . esc_html($q[1]) . '</p></details>'; ?></div>
 </div></section>
 
-<section class="s" style="padding-top:0"><div class="wrap"><div class="cta-band rv">
+<section class="s" style="padding-top:0" id="contact"><div class="wrap"><div class="cta-band rv">
 	<h2>Invite K Siddhartha as your advisor</h2>
 	<p style="max-width:560px;margin:0 auto 26px">Policy advisory, keynote talks, thought-leadership training or mentorship — let’s talk.</p>
 	<?php $to = get_theme_mod('ksp_email'); ?>
 	<form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" style="max-width:560px;margin:auto;display:grid;gap:12px;text-align:left">
-		<input type="hidden" name="action" value="ksp_contact"><?php wp_nonce_field('ksp_contact','ksp_nonce'); ?>
-		<input type="text" name="website" tabindex="-1" autocomplete="off" style="display:none">
+		<?php ksp_form_fields('ksp_contact'); ?>
 		<input name="name" placeholder="Your name" required style="padding:14px 18px;border:0;border-radius:12px;font:inherit">
 		<input type="email" name="email" placeholder="Email" required style="padding:14px 18px;border:0;border-radius:12px;font:inherit">
 		<textarea name="message" rows="4" placeholder="How can he help?" required style="padding:14px 18px;border:0;border-radius:12px;font:inherit"></textarea>
 		<button class="btn dark" type="submit" style="justify-content:center">Send enquiry</button>
-		<?php if (isset($_GET['sent'])) echo '<p style="margin:0;font-weight:600">' . ($_GET['sent']==='1' ? 'Thank you — your message was sent.' : 'Sorry, something went wrong. Please try again.') . '</p>'; ?>
+		<?php ksp_form_notice('contact'); ?>
 	</form>
 </div></div></section>
 <?php get_footer();

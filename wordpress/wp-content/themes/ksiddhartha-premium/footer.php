@@ -1,6 +1,6 @@
 </main>
 <?php $s = fn($k) => esc_url(get_theme_mod($k)); ?>
-<footer class="site-footer" id="contact">
+<footer class="site-footer" id="site-footer">
 <div class="wrap">
 	<div class="fg">
 		<div>
@@ -18,15 +18,17 @@
 		</div>
 		<div><p class="fh">Join the community</p>
 			<p style="margin:0">Fresh essays and analysis in your inbox.</p>
-			<form class="news" method="post" action="<?php echo esc_url(get_theme_mod('ksp_newsletter') ?: '#'); ?>">
-				<input type="email" name="email" placeholder="Your email" required aria-label="Email"><button type="submit">Join</button>
+			<form class="news" id="newsletter" method="post" action="<?php echo esc_url(get_theme_mod('ksp_newsletter') ?: admin_url('admin-post.php')); ?>">
+				<?php if (!get_theme_mod('ksp_newsletter')) ksp_form_fields('ksp_subscribe'); ?>
+				<input type="email" name="email" placeholder="Your email" required autocomplete="email" aria-label="Email address"><button type="submit">Join</button>
 			</form>
+			<?php ksp_form_notice('news'); ?>
 		</div>
 	</div>
 	<div class="copy"><span>© <?php echo date('Y'); ?> K Siddhartha. All rights reserved.</span><span>Author of 50 Books</span></div>
 </div>
 </footer>
-<a class="sticky-cta" href="<?php echo esc_url(ksp_url('contact')); ?>">Invite as Advisor →</a>
+<div role="complementary" aria-label="Quick contact"><a class="sticky-cta" href="<?php echo esc_url(ksp_url('contact')); ?>">Invite as Advisor →</a></div>
 <button class="totop" id="toTop" aria-label="Back to top">↑</button>
 <?php wp_footer(); ?>
 </body></html>
