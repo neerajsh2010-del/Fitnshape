@@ -12,12 +12,12 @@ $quotes = [
  ['Everything we hear is an opinion, not a fact; everything we see is a perspective, not the truth.','On Intellect'],
 ];
 $services = [
- ['🧭','Geostrategy & Policy Advisory','Strategic counsel for international and state governments on geopolitics, territory and national branding.'],
- ['🧠','Knowledge & Perception Management','Shaping narratives and thought leadership for institutions, leaders and organisations.'],
- ['🎓','Civil Services Mentoring','20+ years of guiding aspirants for IAS, IFS, IPS and IRS in Geography, IR and strategy.'],
- ['🌍','Earth Science Research','Palaeogeographic reconstruction, hazard perception and the Vasundhara mini-planet project.'],
- ['🎤','International Speaking','Seminars across Frankfurt, London and Bucharest on neocolonialism, branding India and thought leadership.'],
- ['📺','Media Commentary','Regular analyst across leading national news channels, newspapers and parliamentary TV.'],
+ ['<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>','Geostrategy & Policy Advisory','Strategic counsel for international and state governments on geopolitics, territory and national branding.'],
+ ['<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4a3 3 0 00-3 3 3 3 0 00-2 5 3 3 0 002 5 3 3 0 006 1V4a3 3 0 00-3 0zM15 4a3 3 0 013 3 3 3 0 012 5 3 3 0 01-2 5 3 3 0 01-6 1"/></svg>','Knowledge & Perception Management','Shaping narratives and thought leadership for institutions, leaders and organisations.'],
+ ['<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg>','Civil Services Mentoring','20+ years of guiding aspirants for IAS, IFS, IPS and IRS in Geography, IR and strategy.'],
+ ['<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>','Earth Science Research','Palaeogeographic reconstruction, hazard perception and the Vasundhara mini-planet project.'],
+ ['<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M9 21h6"/></svg>','International Speaking','Seminars across Frankfurt, London and Bucharest on neocolonialism, branding India and thought leadership.'],
+ ['<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>','Media Commentary','Regular analyst across leading national news channels, newspapers and parliamentary TV.'],
 ];
 ?>
 <section class="hero">
@@ -28,7 +28,7 @@ $services = [
 		<p class="lead">Advisor to international and state governments, earth scientist and mentor of 1600+ civil servants — author of 50 books and 116 research articles.</p>
 		<div class="actions"><a class="btn" href="#books">Explore the Books</a><a class="btn ghost" href="<?php echo esc_url(get_permalink(get_option('page_for_posts')) ?: home_url('/blog/')); ?>">Read the Journal →</a></div>
 	</div>
-	<div class="hero-photo"><img src="<?php echo ksp_img('hero-310.webp'); ?>" alt="Portrait of K Siddhartha, strategic thinker and author" width="310" height="466" fetchpriority="high" decoding="async"><div class="badge"><b>50</b>Books authored</div></div>
+	<div class="hero-photo"><img src="<?php echo ksp_img('hero-840.webp'); ?>" srcset="<?php echo ksp_img('hero-480.webp'); ?> 480w, <?php echo ksp_img('hero-840.webp'); ?> 840w" sizes="(max-width:960px) 280px, 400px" alt="Portrait of K Siddhartha, strategic thinker and author" width="840" height="1050" fetchpriority="high" decoding="async"><div class="badge"><b>50</b>Books authored</div></div>
 </div>
 </section>
 
@@ -59,7 +59,7 @@ $services = [
 	<div class="s-head c rv"><span class="eyebrow">What He Does</span><h2>Expertise across science, strategy and society</h2></div>
 	<div class="grid g3">
 	<?php foreach ($services as $s): ?>
-		<div class="card service rv"><div class="ico"><?php echo $s[0]; ?></div><h3><?php echo esc_html($s[1]); ?></h3><p style="margin:0;color:var(--muted)"><?php echo esc_html($s[2]); ?></p></div>
+		<div class="card service rv"><div class="ico"><?php echo $s[0]; /* trusted static SVG */ ?></div><h3><?php echo esc_html($s[1]); ?></h3><p style="margin:0;color:var(--muted)"><?php echo esc_html($s[2]); ?></p></div>
 	<?php endforeach; ?>
 	</div>
 </div></section>

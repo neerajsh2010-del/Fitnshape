@@ -37,3 +37,14 @@ Copy, quotes, book covers and social links come from https://www.ksiddhartha.com
 - Post bodies in `import/ksiddhartha-posts.xml` are cleaned (no Elementor wrappers/inline styles); the whole site validates with 0 W3C errors and 0 axe-core violations in local tests.
 - Fonts: Inter + Playfair Display via Google Fonts. Colours are CSS variables at the top of style.css.
 - Tested locally on WordPress 6.9 with the 50 articles loaded; re-run Lighthouse on your live host (caching/CDN/hosting speed affect performance scores). Add a caching plugin or host-level cache and HTTPS in production.
+
+
+## Two themes included
+- **K Siddhartha Premium** (`ksiddhartha-premium`) – dark navy and gold, bold hero with arch portrait.
+- **K Siddhartha Editorial** (`ksiddhartha-editorial`) – light magazine look: warm paper, forest green and vermilion, rectangular portrait, flat cards, serif article text.
+Both have identical features, pages, SEO and forms; install either zip (`ksiddhartha-premium.zip`, `ksiddhartha-editorial.zip`) and switch under Appearance → Themes.
+
+## Images
+- New high-resolution portraits (hero 840×1050, about 1000×1000) from the originals on the old site.
+- Every article now has a designed 1200×675 WebP cover (category colour, motif, title; ~40 KB) instead of the old screenshots and low-resolution stock images. Use **Tools → Attach article images** (tick *Replace existing featured images* if the old ones are already attached).
+- Crisp inline SVG icons replace emoji; video posters use a branded gradient if YouTube thumbnails are unavailable.

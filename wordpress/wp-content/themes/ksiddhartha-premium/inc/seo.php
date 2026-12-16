@@ -77,14 +77,14 @@ add_action('wp_head', function () {
 	else echo '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">';
 	if (!has_site_icon()) { $b = get_template_directory_uri() . '/assets/img/'; echo '<link rel="icon" href="' . esc_url($b . 'favicon.ico') . '" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="' . esc_url($b . 'icon-192.png') . '"><link rel="apple-touch-icon" href="' . esc_url($b . 'icon-180.png') . '">' . "\n"; }
 	$fb = get_template_directory_uri() . '/assets/fonts/'; echo '<link rel="preload" href="' . esc_url($fb . 'Inter.woff2') . '" as="font" type="font/woff2" crossorigin><link rel="preload" href="' . esc_url($fb . 'Playfair.woff2') . '" as="font" type="font/woff2" crossorigin>' . "\n";
-	if (is_front_page()) echo '<link rel="preload" as="image" type="image/webp" href="' . esc_url(get_template_directory_uri() . '/assets/img/hero-310.webp') . '" fetchpriority="high">' . "\n";
+	if (is_front_page()) echo '<link rel="preload" as="image" type="image/webp" href="' . esc_url(get_template_directory_uri() . '/assets/img/hero-840.webp') . '" fetchpriority="high">' . "\n";
 }, 1);
 
 /* JSON-LD structured data */
 add_action('wp_head', function () {
 	if (ksp_seo_plugin_active()) return;
 	$home = home_url('/'); $sameAs = array_values(array_filter(array_map(fn($k) => get_theme_mod($k), ['ksp_twitter','ksp_facebook','ksp_instagram','ksp_linkedin','ksp_youtube'])));
-	$person = ['@type'=>'Person','@id'=>$home . '#person','name'=>'K Siddhartha','url'=>$home,'image'=>get_template_directory_uri() . '/assets/img/hero-310.webp',
+	$person = ['@type'=>'Person','@id'=>$home . '#person','name'=>'K Siddhartha','url'=>$home,'image'=>get_template_directory_uri() . '/assets/img/hero-840.webp',
 		'jobTitle'=>'Strategic Thinker, Geostrategist, Earth Scientist and Author','description'=>ksp_site_desc(),'sameAs'=>$sameAs,
 		'knowsAbout'=>['Geopolitics','Earth Science','Geography','International Relations','Disaster Management','Civil Services mentoring']];
 	$graph = [$person, ['@type'=>'WebSite','@id'=>$home . '#website','url'=>$home,'name'=>'K Siddhartha','inLanguage'=>'en','publisher'=>['@id'=>$home . '#person'],

@@ -58,3 +58,5 @@ document.addEventListener('click',function(e){
 /* forms: prevent double submit */
 document.addEventListener('submit',function(e){var f=e.target;if(f.matches&&f.matches('form[action*="admin-post"]')){var b=f.querySelector('button[type=submit]');if(b){b.disabled=true;b.dataset.l=b.textContent;b.textContent='Sending…'}}});
 addEventListener('pageshow',function(e){if(e.persisted)document.querySelectorAll('form button[disabled]').forEach(function(b){b.disabled=false;if(b.dataset.l)b.textContent=b.dataset.l})});
+/* hide thumbnails that fail to load (keeps the branded gradient poster) */
+document.querySelectorAll('.vbtn img').forEach(function(i){function h(){i.style.display='none'}i.addEventListener('error',h);if(i.complete&&i.naturalWidth===0)h()});

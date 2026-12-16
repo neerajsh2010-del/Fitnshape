@@ -12,7 +12,7 @@ function ksp_setup() {
 	add_theme_support('responsive-embeds');
 	add_theme_support('wp-block-styles');
 	add_theme_support('custom-logo', ['height'=>60,'width'=>240,'flex-width'=>true,'flex-height'=>true]);
-	add_image_size('ksp-card', 800, 500, true);
+	add_image_size('ksp-card', 800, 450, true);
 	register_nav_menus(['primary'=>__('Primary Menu','ksp'),'footer'=>__('Footer Menu','ksp')]);
 }
 add_action('after_setup_theme', 'ksp_setup');
@@ -96,13 +96,13 @@ add_action('pre_get_posts', function ($q) {
 
 
 /* Attach bundled, pre-optimised WebP featured images to imported posts (matched by post slug) */
-function ksp_attach_images() {
+function ksp_attach_images($replace = false) {
 	require_once ABSPATH . 'wp-admin/includes/image.php';
 	$dir = get_template_directory() . '/assets/img/posts/'; $up = wp_upload_dir(); $n = 0;
 	foreach (glob($dir . '*.webp') ?: [] as $file) {
 		$slug = basename($file, '.webp');
 		$q = get_posts(['name'=>$slug,'post_type'=>'post','post_status'=>'any','numberposts'=>1]);
-		if (!$q || has_post_thumbnail($q[0]->ID)) continue;
+		if (!$q || (!$replace && has_post_thumbnail($q[0]->ID))) continue;
 		$dest = wp_unique_filename($up['path'], $slug . '.webp');
 		if (!wp_mkdir_p($up['path']) || !copy($file, $up['path'] . '/' . $dest)) continue;
 		$aid = wp_insert_attachment(['post_mime_type'=>'image/webp','post_title'=>$q[0]->post_title,'post_status'=>'inherit'], $up['path'] . '/' . $dest, $q[0]->ID);
@@ -116,7 +116,7 @@ function ksp_attach_images() {
 add_action('admin_menu', function () {
 	add_management_page('Attach article images', 'Attach article images', 'manage_options', 'ksp-images', function () {
 		echo '<div class="wrap"><h1>Attach article images</h1>';
-		if (isset($_POST['ksp_run']) && check_admin_referer('ksp_images')) echo '<div class="notice notice-success"><p>Attached optimised WebP images to ' . (int) ksp_attach_images() . ' articles.</p></div>';
-		echo '<p>After importing the articles, click below to give each one its optimised WebP featured image (about 30 KB each).</p><form method="post">'; wp_nonce_field('ksp_images'); echo '<p><button class="button button-primary" name="ksp_run" value="1">Attach images now</button></p></form></div>';
+		if (isset($_POST['ksp_run']) && check_admin_referer('ksp_images')) echo '<div class="notice notice-success"><p>Attached optimised WebP images to ' . (int) ksp_attach_images(!empty($_POST['ksp_replace'])) . ' articles.</p></div>';
+		echo '<p>After importing the articles, click below to give each one its optimised WebP featured image (about 30 KB each).</p><form method="post">'; wp_nonce_field('ksp_images'); echo '<p><label><input type="checkbox" name="ksp_replace" value="1"> Replace existing featured images too</label></p><p><button class="button button-primary" name="ksp_run" value="1">Attach images now</button></p></form></div>';
 	});
 });
