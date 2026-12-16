@@ -88,6 +88,7 @@ function ksp_activate() {
 add_action('after_switch_theme', 'ksp_activate');
 
 require_once get_template_directory() . '/inc/forms.php';
+require_once get_template_directory() . '/inc/security.php';
 
 /* Blog: category filter, search only posts */
 add_action('pre_get_posts', function ($q) {
